@@ -38,3 +38,25 @@ foreach ($attempts as [$code, $score]) {
 }
 echo "Courses saved: {$student->getCourseCount()}\n";
 echo "DCIT 205 score: {$student->getScore('DCIT 205')}\n";
+
+echo "\nAverage and grades\n";
+$newStudent = new StudentRecord('10000001', 'New Student');
+echo "Average before any scores: {$newStudent->getAverage()}\n";
+$student->addScore('MATH 223', 88.25);
+echo "Average of {$student->getCourseCount()} courses: {$student->getAverage()}\n";
+foreach (['MATH 223', 'DCIT 201', 'DCIT 205', 'STAT 221', 'DCIT 299'] as $code) {
+    echo "$code grade: {$student->getGrade($code)}\n";
+}
+
+echo "\nTrying to break the rules\n";
+try {
+    $student->scores['DCIT 201'] = 100;
+} catch (Error $e) {
+    echo "Scores are protected: {$e->getMessage()}\n";
+}
+
+try {
+    $student->studentId = '10000002';
+} catch (Error $e) {
+    echo "ID is protected: {$e->getMessage()}\n";
+}

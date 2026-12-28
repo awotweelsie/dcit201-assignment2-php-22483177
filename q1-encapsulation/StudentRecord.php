@@ -56,4 +56,33 @@ class StudentRecord
     {
         return count($this->scores);
     }
+
+    public function getAverage(): float
+    {
+        if ($this->scores === []) {
+            return 0.0;
+        }
+        $total = array_sum($this->scores);
+        return round($total / count($this->scores), 2);
+    }
+
+    public function getGrade(string $courseCode): string
+    {
+        $score = $this->getScore($courseCode);
+        if ($score === null) {
+            return 'N/A';
+        }
+
+        return match (true) {
+            $score >= 80 => 'A',
+            $score >= 75 => 'B+',
+            $score >= 70 => 'B',
+            $score >= 65 => 'C+',
+            $score >= 60 => 'C',
+            $score >= 55 => 'D+',
+            $score >= 50 => 'D',
+            $score >= 45 => 'E',
+            default => 'F',
+        };
+    }
 }
